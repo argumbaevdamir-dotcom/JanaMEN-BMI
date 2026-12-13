@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #121212; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 23px 6%; border-bottom: 1px solid #333; }
+.logo { display: block; flex-shrink: 0; width: 136px; height: 86px; background-image: url("https://openpatent.kz/assets/marks/392322.png"), url("/jana-men.svg"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+.header-text, footer { color: #aaa; font-size: 11px; font-weight: bold; letter-spacing: 1.5px; }
+main { max-width: 1160px; margin: auto; padding: 42px 24px 30px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.intro { padding: 26px 0; }
+.eyebrow { color: #ff9900; font-size: 12px; font-weight: bold; letter-spacing: 2px; margin: 0 0 18px; }
+h1 { margin: 0; font-size: clamp(52px, 8vw, 106px); line-height: .91; font-weight: 900; letter-spacing: -5px; font-style: italic; }
+h1 em { color: #ff9900; }
+.description { font-size: 17px; line-height: 1.65; max-width: 420px; color: #c5c5c5; margin: 28px 0; }
+.formula { border-left: 5px solid #ff9900; padding: 10px 18px; }
+.formula span { display: block; font-size: 11px; letter-spacing: 2px; color: #aaa; margin-bottom: 8px; }
+.formula strong { font-size: 25px; }
+.calculator { background: #f6f5f2; color: #161616; border-top: 7px solid #ff9900; border-radius: 5px; padding: 29px 32px; }
+.calculator .eyebrow { color: #9b5600; margin-bottom: 12px; }
+h2 { margin: 0; font-size: 28px; letter-spacing: -1px; }
+.muted { color: #666; font-size: 14px; margin: 8px 0 23px; }
+label { display: block; font-size: 13px; font-weight: bold; margin: 14px 0 8px; }
+label span { color: #666; font-weight: normal; }
+input { width: 100%; padding: 13px 14px; border: 1px solid #c8c8c8; border-radius: 4px; font: inherit; background: #fff; }
+input:focus { outline: 2px solid #ff9900; outline-offset: 2px; }
+button { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 22px; border: 0; border-radius: 4px; background: #ff9900; color: #151515; padding: 16px 18px; font-size: 14px; font-weight: 900; cursor: pointer; letter-spacing: .6px; }
+button:hover { background: #ffb135; }
+button span { font-size: 19px; }
+.empty { color: #777; border-top: 1px solid #ddd; padding-top: 15px; margin: 20px 0 0; text-align: center; font-size: 13px; }
+.result { margin-top: 18px; padding: 14px 16px; border-left: 5px solid; background: #fff; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.result span { font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+.result strong { font-size: 30px; }
+.result b { margin-left: auto; font-size: 14px; }
+.result.underweight { color: #1e609d; background: #eaf4ff; }
+.result.normal { color: #216a36; background: #e8f4e9; }
+.result.overweight { color: #795800; background: #fff0c1; }
+.result.obese, .result.error { color: #a12525; background: #ffe8e8; }
+.reference { margin-top: 38px; }
+.reference h2 { font-size: 18px; letter-spacing: 0; margin-bottom: 13px; }
+.ranges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.range { background: #232323; border-top: 3px solid; padding: 15px 13px; }
+.range span { display: block; font-size: 12px; margin-bottom: 7px; }
+.range strong { color: #fff; font-size: 15px; }
+.range.underweight { color: #7dbaff; }.range.normal { color: #83d79a; }.range.overweight { color: #ffd05b; }.range.obese { color: #ff8282; }
+.note { color: #aaa; font-size: 12px; line-height: 1.5; }
+footer { border-bottom: 0; border-top: 1px solid #333; padding-top: 18px; padding-bottom: 18px; }
+@media (max-width: 700px) { header,footer { padding: 18px 20px; } .header-text,footer { font-size: 9px; letter-spacing: .6px; } main { padding: 24px 20px; } .hero { grid-template-columns: 1fr; gap: 20px; } .intro { padding: 12px 0; } h1 { letter-spacing: -3px; } .calculator { padding: 25px 20px; } .ranges { grid-template-columns: 1fr 1fr; } }
+
+@media (max-width: 700px) { .logo { width: 108px; height: 68px; } }
