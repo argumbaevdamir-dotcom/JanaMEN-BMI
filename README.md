@@ -1,105 +1,137 @@
-# JANA BMI — BMI Calculator
+# JANA MEN — Assignment 2
 
-**Assignment 1: Server-Side Programming Fundamentals with Node.js**  
+**Assignment 2: Web Application Architecture with Express**  
+**Project:** Personal Portfolio Management System  
 **Student:** Damir Argumbaev  
 **Group:** SE-2509
 
-## Objective
+## 1. What this project does
 
-Create a simple web service that receives weight and height from an HTML form, calculates Body Mass Index on a Node.js server, and displays a color-coded result.
+This is a backend REST API for storing personal portfolio profiles. Each profile has an `id`, `name`, `email`, professional `title`, and `biography`.
 
-## 1. Project initialization
+The assignment does not require a frontend. All functionality is available through HTTP endpoints and can be tested in Postman.
 
-The project uses Node.js, npm and Express. A `package.json` file defines Express as the only dependency. To install the dependency and start the server, open a terminal in the project folder:
+## 2. How to run
+
+Open a terminal in the project folder and run:
 
 ```bash
 npm install
 npm start
 ```
 
-Open **http://localhost:3000** in a browser. To stop the server, press `Ctrl+C`.
+The server starts at `http://localhost:3000`.
 
-![Project configuration](screenshots/00-project-files.png)
+For automatic restart during development:
 
-> Before submission: verify the student name and group, run the commands on your own computer, and add your own screenshot of the successful npm installation and server startup here. The development environment could not access the npm registry, so the installation was not completed there.
-
-## 2. Express server and middleware
-
-`server.js` imports Express, creates the application, enables `express.urlencoded({ extended: true })` to read form submissions, and uses `express.static('public')` to serve the CSS file. The server listens on port 3000.
-
-![Server setup](screenshots/05-server-setup.png)
-
-## 3. GET route and HTML form
-
-`GET /` returns an HTML page with weight in kilograms and height in meters. The form uses `method="POST"` and `action="/calculate-bmi"`.
-
-![Calculator form](screenshots/01-form.png)
-
-## 4. POST route and BMI calculation
-
-`POST /calculate-bmi` reads the values from `req.body`, converts them into numbers, validates the input and calculates BMI using:
-
-```text
-BMI = weight / (height * height)
+```bash
+npm run dev
 ```
 
-The application uses `if`, `else if` and `else` statements to determine the category. The result is displayed with two decimal places.
-
-| Category | BMI |
-| --- | --- |
-| Underweight | Below 18.5 |
-| Normal weight | 18.5 to below 25 |
-| Overweight | 25 to below 30 |
-| Obese | 30 or above |
-
-The assignment leaves small gaps around 24.9 and 29.9. This implementation uses continuous thresholds of 25 and 30, so every positive BMI belongs to one category.
-
-![Route code](screenshots/06-routes.png)
-
-Example: 70 kg and 1.75 m produces BMI 22.86 (Normal weight).
-
-![BMI result](screenshots/02-result.png)
-
-## 5. Input validation
-
-The HTML inputs require numbers. Server-side validation checks that both fields are present, finite and greater than zero. Invalid input returns HTTP status 400 and a message on the page.
-
-![Invalid input result](screenshots/03-validation.png)
-
-## 6. User interface
-
-The interface uses HTML and CSS only. The orange, black and white palette is inspired by Jana Men promotional materials. The header displays the Jana Men emblem from the trademark catalog, with a local SVG recreation as an offline fallback. The project is an independent student exercise, not an official Jana Men product. The four BMI categories have different colors, and a CSS media query makes the layout responsive.
-
-![CSS code](screenshots/07-css.png)
-
-![Mobile layout](screenshots/04-mobile.png)
-
-## 7. Testing
-
-The JavaScript syntax and route handlers were checked using a local test adapter. All 14 handler checks passed, including the four categories, boundary values, missing values, non-numeric input and zero/negative measurements. The interface screenshots were rendered in Chromium using the HTML returned by those handlers. The four interface screenshots show the updated header with its offline logo fallback; the code screenshots illustrate the initial implementation before the logo update. They are not screenshots of an actual Express server session. Full Express integration still needs to be verified after `npm install` on the student's computer.
-
-## Project structure
+## 3. MVC project structure
 
 ```text
-jana-bmi/
-  server.js
-  package.json
-  public/
-    style.css
-    jana-men.svg
-  screenshots/
-  README.md
-  .gitignore
+JanaMEN-BMI/
+  server.js                    # Express app, JSON parser, logger and error middleware
+  models/profileModel.js       # In-memory profile data and data operations
+  controllers/profileController.js
+                              # Request handling and HTTP responses
+  routes/profileRoutes.js      # Modular /api/profiles routes
+  middleware/validateProfile.js
+                              # Required-field and email validation
+  middleware/errorHandler.js   # Centralized 404 and 500 JSON errors
+  postman/                     # Ready-to-import Postman collection
 ```
 
-## Conclusion
+The business logic is separated from `server.js`: the model manages data, the controller processes requests, and the router connects URLs to controller functions.
 
-This project demonstrates the request-response cycle, HTTP GET and POST routes, middleware, form processing, server-side validation and basic responsive styling. It does not use a database, additional frontend libraries or client-side JavaScript.
+## 4. API endpoints
 
-## References
+| Method | URL | What it does | Success |
+| --- | --- | --- | --- |
+| GET | `/api/profiles` | Get all profiles | 200 |
+| GET | `/api/profiles/:id` | Get one profile | 200 |
+| POST | `/api/profiles` | Create a profile | 201 |
+| PUT | `/api/profiles/:id` | Update a profile | 200 |
+| DELETE | `/api/profiles/:id` | Delete a profile | 200 |
 
-- Assignment 1_2026 — BMI Calculator with Routing in Node.js.
-- Introduction to Backend Web Development — course lecture, especially slides 24–29 (request-response cycle and HTTP methods).
-- Visual inspiration: https://kz.kursiv.media/2025-08-08/ozmn-kazahstanskij-trener-pomogaet-podopechnym-sbrasyvat-po-135-kg/
+### Profile JSON format
 
-- Logo reference: https://openpatent.kz/trademark/94639-ja-a-men (original emblem: https://openpatent.kz/assets/marks/392322.png). The original image could not be downloaded in the development environment; the local SVG is a visual recreation, not the original asset.
+```json
+{
+  "name": "Aruzhan Bek",
+  "email": "aruzhan@example.com",
+  "title": "Frontend Developer",
+  "biography": "I build accessible web applications."
+}
+```
+
+The `id` is generated by the server. Data is stored in a JavaScript array, so it resets to the two demo profiles whenever the server restarts.
+
+## 5. Testing in Postman, very simply
+
+1. Start the server with `npm start`.
+2. Open Postman and import `postman/JanaMEN-BMI-Assignment2.postman_collection.json`.
+3. Run the requests in this order: **GET — All profiles**, **GET — Profile by id**, **POST — Create profile**, **PUT — Update profile**, **DELETE — Delete profile**.
+4. For POST and PUT, select **Body → raw → JSON** and use the JSON example above.
+5. Check the status code and JSON response in the lower part of Postman.
+
+Example manual request:
+
+```text
+POST http://localhost:3000/api/profiles
+Content-Type: application/json
+```
+
+```json
+{
+  "name": "Aruzhan Bek",
+  "email": "aruzhan@example.com",
+  "title": "Frontend Developer",
+  "biography": "I build accessible web applications."
+}
+```
+
+The collection also contains invalid requests for checking `400 Bad Request` and a missing profile request for checking `404 Not Found`. Take a screenshot of each result in Postman and add it below the matching heading before submission.
+
+### GET all profiles — Postman screenshot
+
+_Add screenshot here._
+
+### POST create profile — Postman screenshot
+
+_Add screenshot here._
+
+### PUT update profile — Postman screenshot
+
+_Add screenshot here._
+
+### DELETE profile — Postman screenshot
+
+_Add screenshot here._
+
+### Invalid request and 404 response — Postman screenshot
+
+_Add screenshot here._
+
+## 6. Validation and error handling
+
+- Missing or empty `name`, `email`, `title`, or `biography` returns `400`.
+- An invalid email returns `400`.
+- Invalid JSON returns `400`.
+- A profile that does not exist returns `404`.
+- An unknown route returns `404`.
+- Unexpected errors are handled by centralized middleware and return JSON with status `500`.
+
+Example error:
+
+```json
+{
+  "error": "Missing or empty required fields",
+  "fields": ["email", "biography"]
+}
+```
+
+## 7. Summary
+
+For Assignment 2, the original BMI page was converted into a Personal Portfolio Management API. The final application uses Express, `express.json()`, MVC separation, modular routing, custom validation middleware, request logging, CRUD operations, and centralized JSON error handling. The Postman collection makes the complete API easy to test.
